@@ -1017,7 +1017,7 @@ void Instance::Private::sendRequest(
 		crl::time msCanWait,
 		bool needsLayer,
 		mtpRequestId afterRequestId) {
-	if (details::networkSendBlocked()) {
+	if (details::networkSendBlocked() && !isDownloadDcId(shiftedDcId)) {
 		if (callbacks.fail) {
 			auto response = Response();
 			response.requestId = requestId;
